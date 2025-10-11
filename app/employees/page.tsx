@@ -4,7 +4,10 @@ import { EmployeeDTO } from "@/app/types";
 import {
   useCreateEmployeeMutation,
   useDeleteEmployeeMutation,
+  useListDepartmentsQuery,
   useListEmployeesQuery,
+  useListPositionsQuery,
+  useSearchUsersQuery,
   useUpdateEmployeeMutation,
 } from "@/store";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -23,8 +26,8 @@ const employeeSchema = z.object({
   maritalStatus: z.string().optional(),
   hireDate: z.string().min(1, "Hire date is required"),
   jobTitle: z.string().min(1, "Job title is required"),
-  departmentId: z.number().min(1, "Department ID is required"),
-  positionId: z.number().min(1, "Position ID is required"),
+  departmentId: z.number().min(1, "Department is required"),
+  positionId: z.number().min(1, "Position is required"),
   managerId: z.number().optional(),
   userId: z.number().optional(),
   status: z.enum(["ACTIVE", "INACTIVE", "TERMINATED"]).default("ACTIVE"),
@@ -40,8 +43,12 @@ export default function EmployeesPage() {
   const [createEmployee] = useCreateEmployeeMutation();
   const [updateEmployee] = useUpdateEmployeeMutation();
   const [deleteEmployee] = useDeleteEmployeeMutation();
-
   const [editingId, setEditingId] = useState<number | null>(null);
+
+  // ✅ Fetch dropdown data
+  const { data: deptData } = useListDepartmentsQuery({ page: 0, size: 100 });
+  const { data: positions } = useListPositionsQuery();
+  const { data: users } = useSearchUsersQuery(""); // fetch all users or based on search later
 
   const {
     register,
@@ -69,9 +76,8 @@ export default function EmployeesPage() {
 
   const handleEdit = (emp: EmployeeDTO) => {
     setEditingId(emp.id!);
-    // ✅ prefill form values with employee data
     Object.keys(emp).forEach((key) => {
-      setValue(key, emp[key]);
+      setValue(key as keyof EmployeeFormData, emp[key]);
     });
   };
 
@@ -85,9 +91,9 @@ export default function EmployeesPage() {
 
   return (
     <div className="p-6 bg-white rounded shadow">
-      <h1 className="text-xl font-bold mb-4">Employees</h1>
+      <h1 className="text-xl font-bold mb-4">Employee Profiles</h1>
 
-      {/* ✅ Form with React Hook Form + Zod */}
+      {/* ✅ Employee Form */}
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-2 mb-6 border-0 p-4 rounded w-full"
@@ -96,8 +102,8 @@ export default function EmployeesPage() {
           <div className="p-4 w-md space-y-2">
             <input
               placeholder="Employee Code"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               {...register("employeeCode")}
+              className="border p-2 rounded-md w-full"
             />
             {errors.employeeCode && (
               <p className="text-red-500 text-sm">
@@ -107,8 +113,8 @@ export default function EmployeesPage() {
 
             <input
               placeholder="First Name"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               {...register("firstName")}
+              className="border p-2 rounded-md w-full"
             />
             {errors.firstName && (
               <p className="text-red-500 text-sm">{errors.firstName.message}</p>
@@ -116,61 +122,105 @@ export default function EmployeesPage() {
 
             <input
               placeholder="Last Name"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               {...register("lastName")}
+              className="border p-2 rounded-md w-full"
             />
-            <input
-              placeholder="Gender"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+
+            <select
               {...register("gender")}
-            />
+              className="border p-2 rounded-md w-full"
+            >
+              <option value="">Select Gender</option>
+              <option value="Male">MALE</option>
+              <option value="Female">FEMALE</option>
+            </select>
+
             <input
               type="date"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               {...register("dob")}
+              className="border p-2 rounded-md w-full"
             />
-            <input
-              placeholder="Marital Status"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+
+            <select
               {...register("maritalStatus")}
-            />
+              className="border p-2 rounded-md w-full"
+            >
+              <option value="">Select Marital Status</option>
+              <option value="Single">SINGLE</option>
+              <option value="Married">MARRIED</option>
+              <option value="Divorced">DIVORCED</option>
+              <option value="Widowed">WIDOWED</option>
+              <option value="Separated">SEPARATED</option>
+            </select>
           </div>
 
           <div className="p-4 w-md space-y-2">
             <input
               type="date"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               {...register("hireDate")}
+              className="border p-2 rounded-md w-full"
             />
+
             <input
               placeholder="Job Title"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               {...register("jobTitle")}
+              className="border p-2 rounded-md w-full"
             />
-            <input
-              placeholder="Department ID"
-              type="number"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+
+            {/* ✅ Department Dropdown */}
+            <select
               {...register("departmentId", { valueAsNumber: true })}
-            />
-            <input
-              placeholder="Position ID"
-              type="number"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="border p-2 rounded-md w-full"
+            >
+              <option value="">Select Department</option>
+              {deptData?.content?.map((dept) => (
+                <option key={dept.id} value={dept.id}>
+                  {dept.name}
+                </option>
+              ))}
+            </select>
+            {errors.departmentId && (
+              <p className="text-red-500 text-sm">
+                {errors.departmentId.message}
+              </p>
+            )}
+
+            {/* ✅ Position Dropdown */}
+            <select
               {...register("positionId", { valueAsNumber: true })}
-            />
+              className="border p-2 rounded-md w-full"
+            >
+              <option value="">Select Position</option>
+              {positions?.map((pos) => (
+                <option key={pos.id} value={pos.id}>
+                  {pos.title} ({pos.departmentName})
+                </option>
+              ))}
+            </select>
+            {errors.positionId && (
+              <p className="text-red-500 text-sm">
+                {errors.positionId.message}
+              </p>
+            )}
+
             <ManagerSelect control={control} />
 
-            <input
-              placeholder="User ID"
-              type="number"
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            {/* ✅ User Dropdown */}
+            <select
               {...register("userId", { valueAsNumber: true })}
-            />
+              className="border p-2 rounded-md w-full"
+            >
+              <option value="">Select User</option>
+              {users?.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.username}
+                </option>
+              ))}
+            </select>
 
             <select
-              className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               {...register("status")}
+              className="border p-2 rounded-md w-full"
             >
               <option value="ACTIVE">ACTIVE</option>
               <option value="INACTIVE">INACTIVE</option>
@@ -183,11 +233,11 @@ export default function EmployeesPage() {
           type="submit"
           className="bg-blue-500 text-white px-4 py-2 rounded"
         >
-          {editingId ? "Update" : "Create"} Employee
+          {editingId ? "Update" : "Create"} Employee Profile
         </button>
       </form>
 
-      {/* List */}
+      {/* ✅ Employee Table */}
       <div className="bg-white shadow rounded-lg overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-gray-50">
@@ -248,7 +298,7 @@ export default function EmployeesPage() {
         </table>
       </div>
 
-      {/* Pagination */}
+      {/* ✅ Pagination */}
       <div className="flex justify-between items-center mt-4">
         <button
           disabled={page === 0}

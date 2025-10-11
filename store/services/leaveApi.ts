@@ -85,11 +85,6 @@ export const leaveApi = createApi({
       }),
     }),
 
-    // --- Manager ---
-    getPendingRequestsForManager: builder.query<LeaveResponse[], number>({
-      query: (id) => `/${id}/pending-leave-requests`,
-    }),
-
     // --- Leave Balances ---
     allocateLeaveBalance: builder.mutation<LeaveBalance, Partial<LeaveBalance>>(
       {
@@ -126,7 +121,6 @@ export const {
   useCreateLeaveMutation,
   useApproveLeaveMutation,
   useRejectLeaveMutation,
-  useGetPendingRequestsForManagerQuery,
   useAllocateLeaveBalanceMutation,
   useGetLeaveBalanceQuery,
   useCancelLeaveMutation,

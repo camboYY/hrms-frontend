@@ -1,4 +1,4 @@
-import { EmployeeDTO, PagedResponse } from "@/app/types";
+import { EmployeeDTO, LeaveRequestDTO, PagedResponse } from "@/app/types";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { RootState } from "../index";
 
@@ -67,6 +67,12 @@ export const employeeApi = createApi({
       query: (query) => `/search?query=${encodeURIComponent(query)}`,
       providesTags: ["Employees"],
     }),
+
+    // 👇 NEW ENDPOINT for fetching employees by manager
+    getEmployeesByManager: builder.query<LeaveRequestDTO[], number>({
+      query: (managerId) => `/${managerId}/pending-leaves`,
+      providesTags: ["Employees"],
+    }),
   }),
 });
 
@@ -78,4 +84,5 @@ export const {
   useDeleteEmployeeMutation,
   useCountEmployeesQuery,
   useSearchEmployeesQuery,
+  useGetEmployeesByManagerQuery,
 } = employeeApi;

@@ -1,7 +1,7 @@
 "use client";
 import {
   useApproveLeaveMutation,
-  useGetPendingRequestsForManagerQuery,
+  useGetEmployeesByManagerQuery,
   useRejectLeaveMutation,
 } from "@/store";
 import { useAuthUserId } from "@/store/helpers";
@@ -11,8 +11,9 @@ import { ConfirmModal } from "./components";
 
 export default function PendingLeaveRequestsPage() {
   const userId = useAuthUserId();
-  const { data, isLoading, error, refetch } =
-    useGetPendingRequestsForManagerQuery(userId);
+  const { data, isLoading, error, refetch } = useGetEmployeesByManagerQuery(
+    userId ?? 0
+  );
 
   const [approveLeave] = useApproveLeaveMutation();
   const [rejectLeave] = useRejectLeaveMutation();
@@ -45,7 +46,7 @@ export default function PendingLeaveRequestsPage() {
             {data?.map((leave) => (
               <tr key={leave.id} className="hover:bg-gray-50">
                 <td className="p-2 border">{leave.employeeId}</td>
-                <td className="p-2 border">{leave.leaveType}</td>
+                <td className="p-2 border">{leave.leaveTypeId}</td>
                 <td className="p-2 border">{leave.startDate}</td>
                 <td className="p-2 border">{leave.endDate}</td>
                 <td className="p-2 border">{leave.reason}</td>
@@ -84,10 +85,16 @@ export default function PendingLeaveRequestsPage() {
           onConfirm={async () => {
             try {
               if (confirm.action === "approve") {
-                await approveLeave(confirm.id).unwrap();
+                await approveLeave({
+                  id: confirm.id,
+                  approverId: userId,
+                }).unwrap();
                 toast.success("✅ Leave approved");
               } else {
-                await rejectLeave(confirm.id).unwrap();
+                await rejectLeave({
+                  id: confirm.id,
+                  approverId: userId,
+                }).unwrap();
                 toast.success("❌ Leave rejected");
               }
               refetch();

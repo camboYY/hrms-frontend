@@ -105,6 +105,23 @@ export type EmployeeForm = {
   managerId?: number;
 };
 
+export enum LeaveStatus {
+  PENDING = "PENDING",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
+  CANCELLED = "CANCELLED",
+}
+
+export interface LeaveRequestDTO {
+  id?: number; // optional like in Java
+  employeeId: number;
+  leaveTypeId: number;
+  startDate: string; // LocalDate → string (ISO date format)
+  endDate: string;
+  reason?: string;
+  status?: LeaveStatus;
+  approverId?: number;
+}
 // types/leaveType.ts
 export interface LeaveTypeSettingDTO {
   id: number;

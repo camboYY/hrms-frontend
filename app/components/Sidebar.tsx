@@ -18,10 +18,6 @@ export function Sidebar() {
       {
         name: "Dashboard",
         href: "/dashboard",
-        children: [
-          { name: "Pending Approvals", href: "/dashboard/pending-approval" },
-          { name: "Recent Leaves", href: "/dashboard/recent-leaves" },
-        ],
       },
       { name: "Employees", href: "/employees" },
       { name: "Leaves", href: "/leaves" },

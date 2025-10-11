@@ -21,7 +21,7 @@ export default function LeaveBalancesPage() {
     page: 0,
     size: 100,
   });
-
+  console.log({ empData });
   const [deleteLeaveBalance] = useDeleteLeaveBalanceMutation();
   const [createLeaveBalance] = useCreateLeaveBalanceMutation();
   const [updateLeaveBalance] = useUpdateLeaveBalanceMutation();
@@ -164,7 +164,7 @@ export default function LeaveBalancesPage() {
           onClose={() => setModalOpen(false)}
           employees={
             empData?.content.map((e) => ({
-              id: e.id,
+              id: e.userId,
               name: `${e.firstName} ${e.lastName}`,
             })) || []
           }

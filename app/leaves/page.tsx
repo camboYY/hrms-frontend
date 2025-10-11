@@ -110,7 +110,7 @@ export default function LeaveRequestsPage() {
                 Employee ID
               </th>
               <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">
-                Type
+                Reason
               </th>
               <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">
                 Start Date
@@ -131,7 +131,7 @@ export default function LeaveRequestsPage() {
               leaveRequests?.map((leave) => (
                 <tr key={leave.id}>
                   <td className="px-6 py-4">{leave.employeeId}</td>
-                  <td className="px-6 py-4">{leave.name}</td>
+                  <td className="px-6 py-4">{leave.reason}</td>
                   <td className="px-6 py-4">{leave.startDate}</td>
                   <td className="px-6 py-4">{leave.endDate}</td>
                   <td className="px-6 py-4">
@@ -144,12 +144,14 @@ export default function LeaveRequestsPage() {
                     </span>
                   </td>
                   <td className="px-6 py-4 text-right space-x-2">
-                    <button
-                      onClick={() => handleCancelLeave(leave)}
-                      className="text-red-600 hover:text-red-800 hover:bg-gray-10 px-4 py-2 bg-gray-100 rounded-sm cursor-pointer"
-                    >
-                      Cancel
-                    </button>
+                    {leave.status === "PENDING" && (
+                      <button
+                        onClick={() => handleCancelLeave(leave)}
+                        className="text-red-600 hover:text-red-800 hover:bg-gray-10 px-4 py-2 bg-gray-100 rounded-sm cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  useGetPendingRequestsForManagerQuery,
+  useGetEmployeesByManagerQuery,
   useGetRecentLeaveRequestsQuery,
   useIsLoggedIn,
 } from "@/store";
@@ -28,7 +28,7 @@ export default function DashboardPage() {
     data: pendingLeaves,
     isLoading: isLoading2,
     error,
-  } = useGetPendingRequestsForManagerQuery(pendingManagerId ?? 0);
+  } = useGetEmployeesByManagerQuery(pendingManagerId ?? 0);
 
   useEffect(() => {
     if (!isLoggedIn) {

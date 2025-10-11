@@ -28,8 +28,14 @@ export function ManagerSelect({ control }: ManagerSelectProps) {
           />
 
           <select
-            className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             {...field}
+            value={field.value ?? ""} // ensure controlled
+            onChange={(e) =>
+              field.onChange(
+                e.target.value ? Number(e.target.value) : undefined
+              )
+            }
+            className="border border-gray-300 rounded-md p-2 w-full text-black focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           >
             <option value="">Select Manager</option>
             {results?.map((emp: EmployeeDTO) => (
