@@ -84,7 +84,7 @@ export default function LeaveBalancesPage() {
         + Add Leave Balance
       </button>
 
-      <table className="w-full border text-left">
+      <table className="bg-white shadow rounded-lg overflow-hidden">
         <thead className="bg-gray-100">
           <tr>
             <th className="p-2">ID</th>
@@ -101,8 +101,11 @@ export default function LeaveBalancesPage() {
             <tr key={lb.id} className="border-b">
               <td className="p-2">{lb.id}</td>
               <td className="p-2">
-                {empData?.content.find((e) => e.id === lb.employeeId)?.name ||
-                  lb.employeeId}
+                {empData?.content.find((e) => e.id === lb.employeeId)
+                  ?.firstName +
+                  " " +
+                  empData?.content.find((e) => e.id === lb.employeeId)
+                    ?.lastName || lb.employeeId}
               </td>
               <td className="p-2">
                 {leaveTypesData?.content.find((l) => l.id === lb.leaveTypeId)

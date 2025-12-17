@@ -1,7 +1,7 @@
 "use client";
 
 import { useIsLoggedIn } from "@/store";
-import { useIsAdmin } from "@/store/helpers";
+import { useIsAdmin, useIsHR } from "@/store/helpers";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 export function Sidebar() {
   const isLoggedIn = useIsLoggedIn();
   const isAdmin = useIsAdmin();
+  const isHR = useIsHR();
   const pathname = usePathname();
 
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -19,33 +20,36 @@ export function Sidebar() {
         name: "Dashboard",
         href: "/dashboard",
       },
-      { name: "Employees", href: "/employees" },
       { name: "Leaves", href: "/leaves" },
-      {
-        name: "Auth Config",
-        href: "/users",
-        children: [
-          { name: "Auth Users", href: "/users/auth-users" },
-          { name: "Roles", href: "/users/roles" },
-          { name: "Permissions", href: "/users/permissions" },
-          ...(isAdmin
-            ? [{ name: "Reset Password", href: "/users/reset-password" }]
-            : []),
-        ],
-      },
-      { name: "Payroll", href: "/payroll" },
-      {
-        name: "Settings",
-        href: "/settings",
-        children: [
-          { name: "Leave Setting", href: "/settings/leave-type-setting" },
-          { name: "Leave Balance", href: "/settings/leave-balance" },
-          { name: "Positions", href: "/settings/positions" },
-          ...(isAdmin
-            ? [{ name: "Department", href: "/settings/departments" }]
-            : []),
-        ],
-      },
+      ...(isAdmin
+        ? [
+            { name: "Employees", href: "/employees" },
+
+            {
+              name: "Auth Config",
+              href: "/users",
+              children: [
+                { name: "Auth Users", href: "/users/auth-users" },
+                { name: "Roles", href: "/users/roles" },
+                { name: "Permissions", href: "/users/permissions" },
+                { name: "Reset Password", href: "/users/reset-password" },
+              ],
+            },
+            {
+              name: "Settings",
+              href: "/settings",
+              children: [
+                { name: "Leave Setting", href: "/settings/leave-type-setting" },
+                { name: "Leave Balance", href: "/settings/leave-balance" },
+                { name: "Positions", href: "/settings/positions" },
+                ...(isAdmin
+                  ? [{ name: "Department", href: "/settings/departments" }]
+                  : []),
+              ],
+            },
+          ]
+        : []),
+      ...(isHR ? [{ name: "Payroll", href: "/payroll" }] : []),
     ],
     []
   );

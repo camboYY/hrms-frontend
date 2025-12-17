@@ -30,7 +30,7 @@ export default function PendingLeaveRequestsPage() {
     <div className="p-6">
       <h1 className="text-xl font-bold mb-4">Pending Leave Requests</h1>
 
-      <div className="overflow-x-auto shadow rounded-lg">
+      <div className="bg-white shadow rounded-lg overflow-hidden">
         <table className="min-w-full border">
           <thead className="bg-gray-100">
             <tr>

@@ -34,6 +34,11 @@ export const useIsAdmin = () => {
   return !!user?.roles?.includes("ROLE_ADMIN");
 };
 
+export const useIsHR = () => {
+  const user = useSelector(selectAuthUser);
+  return !!user?.roles?.includes("ROLE_HR");
+};
+
 export const useIsManager = () => {
   const user = useSelector(selectAuthUser);
   return !!user?.roles?.includes("ROLE_MANAGER");
