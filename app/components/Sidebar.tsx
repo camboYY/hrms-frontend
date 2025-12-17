@@ -21,10 +21,10 @@ export function Sidebar() {
         href: "/dashboard",
       },
       { name: "Leaves", href: "/leaves" },
+      { name: "Profile", href: "/profile" },
       ...(isAdmin
         ? [
             { name: "Employees", href: "/employees" },
-
             {
               name: "Auth Config",
               href: "/users",

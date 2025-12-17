@@ -28,6 +28,7 @@ export interface LeaveBalance {
   allocatedDays: number;
   usedDays: number;
   remainingDays: number;
+  employeeName?: string;
 }
 
 export const leaveApi = createApi({
@@ -56,8 +57,13 @@ export const leaveApi = createApi({
     }),
 
     // --- Leave Requests ---
-    getLeaveByEmployeeId: builder.query<LeaveResponse[], number>({
-      query: (employeeId) => `/requests?employeeId=${employeeId}`,
+
+    getLeaveByEmployeeId: builder.query<
+      LeaveBalance,
+      { employeeId: number; leaveTypeId: number }
+    >({
+      query: ({ employeeId, leaveTypeId }) =>
+        `/balances?employeeId=${employeeId}&leaveTypeId=${leaveTypeId}`,
     }),
     createLeave: builder.mutation<LeaveResponse, Partial<LeaveResponse>>({
       query: (body) => ({

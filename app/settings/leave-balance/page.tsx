@@ -21,7 +21,7 @@ export default function LeaveBalancesPage() {
     page: 0,
     size: 100,
   });
-  console.log({ empData });
+  console.log({ empData, data });
   const [deleteLeaveBalance] = useDeleteLeaveBalanceMutation();
   const [createLeaveBalance] = useCreateLeaveBalanceMutation();
   const [updateLeaveBalance] = useUpdateLeaveBalanceMutation();
@@ -101,10 +101,10 @@ export default function LeaveBalancesPage() {
             <tr key={lb.id} className="border-b">
               <td className="p-2">{lb.id}</td>
               <td className="p-2">
-                {empData?.content.find((e) => e.id === lb.employeeId)
+                {empData?.content.find((e) => e.userId === lb.employeeId)
                   ?.firstName +
                   " " +
-                  empData?.content.find((e) => e.id === lb.employeeId)
+                  empData?.content.find((e) => e.userId === lb.employeeId)
                     ?.lastName || lb.employeeId}
               </td>
               <td className="p-2">

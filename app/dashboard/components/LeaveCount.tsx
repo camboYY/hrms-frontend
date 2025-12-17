@@ -3,6 +3,7 @@ import { useAuthUserId } from "@/store/helpers";
 
 export const LeaveCount = () => {
   const employeeId = useAuthUserId(); // employeeId and userAuthId are the same
+
   const { data, error, isLoading } = useGetLeaveByEmployeeIdQuery(
     employeeId ?? 0
   );
