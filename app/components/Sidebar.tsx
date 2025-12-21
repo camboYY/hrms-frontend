@@ -22,6 +22,7 @@ export function Sidebar() {
       },
       { name: "Leaves", href: "/leaves" },
       { name: "Profile", href: "/profile" },
+      { name: "Attendance", href: "/attendance" },
       ...(isAdmin
         ? [
             { name: "Employees", href: "/employees" },

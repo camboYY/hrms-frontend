@@ -23,7 +23,15 @@ export default function LeaveRequestsPage() {
     data: leaveRequests,
     refetch,
     isLoading,
-  } = useGetLeaveByEmployeeIdQuery(userId ?? 0);
+  } = useGetLeaveByEmployeeIdQuery(
+    {
+      employeeId: userId ?? 0,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    }
+  );
+
   const { data: leaveTypes, isLoading: isLoadingLeaveTypes } =
     useGetLeaveTypeSettingsQuery({
       page: 0,
@@ -110,6 +118,9 @@ export default function LeaveRequestsPage() {
                 Employee ID
               </th>
               <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">
+                Leave Type
+              </th>
+              <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">
                 Reason
               </th>
               <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">
@@ -131,6 +142,7 @@ export default function LeaveRequestsPage() {
               leaveRequests?.map((leave) => (
                 <tr key={leave.id}>
                   <td className="px-6 py-4">{leave.employeeId}</td>
+                  <td className="px-6 py-4">{leave.leaveTypeName}</td>
                   <td className="px-6 py-4">{leave.reason}</td>
                   <td className="px-6 py-4">{leave.startDate}</td>
                   <td className="px-6 py-4">{leave.endDate}</td>

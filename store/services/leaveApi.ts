@@ -1,4 +1,5 @@
 // store/apis/leaveApi.ts
+import { LeaveRequestDTO } from "@/app/types";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { RootState } from "../index";
 
@@ -13,6 +14,7 @@ export interface LeaveResponse {
   leaveTypeId: number;
   leaveType?: string;
   name?: string;
+  leaveTypeName?: string;
 }
 
 export interface LeaveType {
@@ -29,6 +31,7 @@ export interface LeaveBalance {
   usedDays: number;
   remainingDays: number;
   employeeName?: string;
+  leaveTypeName?: string;
 }
 
 export const leaveApi = createApi({
@@ -59,11 +62,10 @@ export const leaveApi = createApi({
     // --- Leave Requests ---
 
     getLeaveByEmployeeId: builder.query<
-      LeaveBalance,
-      { employeeId: number; leaveTypeId: number }
+      LeaveRequestDTO[],
+      { employeeId: number }
     >({
-      query: ({ employeeId, leaveTypeId }) =>
-        `/balances?employeeId=${employeeId}&leaveTypeId=${leaveTypeId}`,
+      query: ({ employeeId }) => `/requests?employeeId=${employeeId}`,
     }),
     createLeave: builder.mutation<LeaveResponse, Partial<LeaveResponse>>({
       query: (body) => ({

@@ -5,7 +5,12 @@ export const LeaveCount = () => {
   const employeeId = useAuthUserId(); // employeeId and userAuthId are the same
 
   const { data, error, isLoading } = useGetLeaveByEmployeeIdQuery(
-    employeeId ?? 0
+    {
+      employeeId,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    }
   );
 
   if (isLoading) return <p>Loading...</p>;

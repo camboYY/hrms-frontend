@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./features/auth/authSlice";
 import settingsReducer from "./features/settings";
 import {
+  attendanceApi,
   authApi,
   departmentApi,
   employeeApi,
@@ -28,6 +29,7 @@ const store = configureStore({
     [roleApi.reducerPath]: roleApi.reducer,
     [departmentApi.reducerPath]: departmentApi.reducer,
     [positionApi.reducerPath]: positionApi.reducer,
+    [attendanceApi.reducerPath]: attendanceApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -41,6 +43,7 @@ const store = configureStore({
       roleApi.middleware,
       departmentApi.middleware,
       positionApi.middleware,
+      attendanceApi.middleware,
     ]),
 });
 

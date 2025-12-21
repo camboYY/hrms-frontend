@@ -121,6 +121,7 @@ export interface LeaveRequestDTO {
   reason?: string;
   status?: LeaveStatus;
   approverId?: number;
+  leaveTypeName?: string;
 }
 // types/leaveType.ts
 export interface LeaveTypeSettingDTO {
