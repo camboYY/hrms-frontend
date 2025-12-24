@@ -5,6 +5,7 @@ export * from "./employeeApi";
 export * from "./leaveApi";
 export * from "./leaveBalanceApi";
 export * from "./leaveTypeSettingApi";
+export * from "./payrollApi";
 export * from "./permissionApi";
 export * from "./positionApi";
 export * from "./roleApi";

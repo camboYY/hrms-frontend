@@ -9,6 +9,7 @@ import {
   leaveApi,
   leaveBalanceApi,
   leaveTypeSettingApi,
+  payrollApi,
   permissionApi,
   positionApi,
   roleApi,
@@ -30,6 +31,7 @@ const store = configureStore({
     [departmentApi.reducerPath]: departmentApi.reducer,
     [positionApi.reducerPath]: positionApi.reducer,
     [attendanceApi.reducerPath]: attendanceApi.reducer,
+    [payrollApi.reducerPath]: payrollApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -44,6 +46,7 @@ const store = configureStore({
       departmentApi.middleware,
       positionApi.middleware,
       attendanceApi.middleware,
+      payrollApi.middleware,
     ]),
 });
 

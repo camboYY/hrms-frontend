@@ -1,91 +1,60 @@
 "use client";
 
+import { useGetPayrollsByMonthQuery } from "@/store";
 import { useState } from "react";
-import { PayrollRecord } from "../types";
+import { PayrollTable } from "./components";
 
-export default function PayrollPage() {
-  const [payrolls] = useState<PayrollRecord[]>([
-    {
-      id: 1,
-      employeeName: "Alice Johnson",
-      month: "July 2025",
-      baseSalary: 2000,
-      deductions: 200,
-      netPay: 1800,
-    },
-    {
-      id: 2,
-      employeeName: "Bob Smith",
-      month: "July 2025",
-      baseSalary: 2500,
-      deductions: 150,
-      netPay: 2350,
-    },
-    {
-      id: 3,
-      employeeName: "Charlie Brown",
-      month: "July 2025",
-      baseSalary: 2200,
-      deductions: 100,
-      netPay: 2100,
-    },
-  ]);
+export default function PayrollListPage() {
+  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+  const [page, setPage] = useState(0);
+
+  const { data, isLoading } = useGetPayrollsByMonthQuery({
+    month: month + "-01",
+    page,
+    size: 10,
+  });
 
   return (
-    <div className="p-6">
-      <h2 className="text-2xl font-semibold mb-6">Payroll</h2>
+    <div className="p-6 max-w-6xl mx-auto">
+      <div className="flex justify-between mb-4">
+        <h1 className="text-xl font-bold">Payroll List</h1>
 
-      <div className="bg-white shadow rounded-lg overflow-hidden">
-        <table className="min-w-full ">
-          <thead className="bg-gray-100">
-            <tr>
-              <th className="px-4 py-2 text-left text-sm font-semibold border">
-                Employee
-              </th>
-              <th className="px-4 py-2 text-left text-sm font-semibold border">
-                Month
-              </th>
-              <th className="px-4 py-2 text-right text-sm font-semibold border">
-                Base Salary
-              </th>
-              <th className="px-4 py-2 text-right text-sm font-semibold border">
-                Deductions
-              </th>
-              <th className="px-4 py-2 text-right text-sm font-semibold border">
-                Net Pay
-              </th>
-              <th className="px-4 py-2 text-center text-sm font-semibold border">
-                Actions
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {payrolls.map((p) => (
-              <tr key={p.id} className="hover:bg-gray-50">
-                <td className="px-4 py-2 border">{p.employeeName}</td>
-                <td className="px-4 py-2 border">{p.month}</td>
-                <td className="px-4 py-2 border text-right">
-                  ${p.baseSalary.toFixed(2)}
-                </td>
-                <td className="px-4 py-2 border text-right">
-                  -${p.deductions.toFixed(2)}
-                </td>
-                <td className="px-4 py-2 border text-right font-medium text-green-700">
-                  ${p.netPay.toFixed(2)}
-                </td>
-                <td className="px-4 py-2 border text-center space-x-2">
-                  <button className="px-3 py-1 text-sm bg-blue-600 text-white rounded hover:bg-blue-700">
-                    View
-                  </button>
-                  <button className="px-3 py-1 text-sm bg-green-600 text-white rounded hover:bg-green-700">
-                    Download
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <input
+          type="month"
+          value={month}
+          onChange={(e) => {
+            setMonth(e.target.value);
+            setPage(0);
+          }}
+          className="input w-40"
+        />
       </div>
+
+      <PayrollTable payrolls={data?.content || []} loading={isLoading} />
+
+      {data && (
+        <div className="flex justify-between mt-4 text-sm">
+          <button
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+            className="btn-primary disabled:opacity-50"
+          >
+            Previous
+          </button>
+
+          <span>
+            Page {data.number + 1} of {data.totalPages}
+          </span>
+
+          <button
+            disabled={page + 1 >= data.totalPages}
+            onClick={() => setPage(page + 1)}
+            className="btn-primary disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 }
